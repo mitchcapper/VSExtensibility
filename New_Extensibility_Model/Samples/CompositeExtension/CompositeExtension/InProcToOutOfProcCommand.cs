@@ -18,7 +18,10 @@ internal class InProcToOutOfProcCommand : Command
 {
     public override CommandConfiguration CommandConfiguration => new("%CompositeExtension.InProcToOutOfProcCommand%")
     {
-        Placements = [CommandPlacement.KnownPlacements.ExtensionsMenu],
+        Placements = [CommandPlacement.KnownPlacements.ExtensionsMenu
+            ,CommandPlacement.VsctParent(new Guid("{D309F791-903F-11D0-9EFC-00A0C911004F}"), id: 0x00000119, priority: 0),
+
+        ],
         Icon = new(ImageMoniker.KnownValues.Extension, IconSettings.IconAndText),
     };
 
